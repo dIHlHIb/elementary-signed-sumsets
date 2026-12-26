@@ -1,0 +1,251 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Minimum signed sumsets in elementary abelian groups\par}
+\medskip
+GitHub user dIHlHIb \quad 26 December 2026
+\end{center}
+
+\textbf{Abstract.} Bajnok and Matzke proposed a formula for the minimum size of a signed sumset. We prove it for every finite elementary abelian group and determine exactly when the ordinary minimum agrees. For a prime $p$ and positive integers $t,c$ with $3c<p$, we show that any set of $cp^t+1$ vectors over the prime field of order $p$ disjoint from its negative admits a choice of signs whose ordinary double sumset has at least $(2c+1)p^t$ elements. We use Lee's difference theorem, random signs and a finite certificate for four small primes.
+
+\section*{1. Problem and answer}
+
+Let $G=\mathbb F_p^r$ for a prime $p$ and $r\ge1$. For $A=\{a_1,\ldots,a_m\}\subseteq G$ with $m$ distinct elements, let
+\[
+ S_h(A)=\{\sum_i z_i a_i : z_i\in\mathbb Z,\ \sum_i |z_i|=h\}.
+\]
+Assume $1\le m\le p^r$ and $h\ge1$, with both integers. At $h=0$ the only sum is zero. Write $hA$ for the ordinary sumset allowing repetitions. Write $\rho_\pm$ and $\rho$ for the minima of $|S_h(A)|$ and $|hA|$ over all such sets at fixed $G,m,h$. An index may repeat with the same sign. A positive and a negative use of that index cannot both contribute to the length.
+
+Bajnok and Matzke [1,2] constructed the upper bounds. Their digit test [2, Proposition 13] compares the ordinary minimum with the signed upper bound. They settled equality in rank two at $h=2$. Lee [3] found the difference minimum in every rank. His Theorem 7 and Lemma 15 already give the signed result at $h=2$ by a short calculation in every rank. Corollary D.27 of [7] states the rank-two conclusion with no order restriction. The preceding computation treats order two. See also [4, Conjecture 17] on equality. At higher orders the remaining difficulty is the lower bound for sets disjoint from their negatives.
+
+\textbf{Theorem 1.} For $m=1$ the signed minimum is 1, and for $h=1$ it is $m$. Otherwise let $P$ be the largest power of $p$ strictly below $m$, including 1. Write $m=cP+v$ with $1\le v\le P$, so $1\le c<p$. Then
+\[
+ \rho_\pm=P\min(p,hc+1)-e,
+\]
+where $e=1$ if $h=2$, $2c=p-1$ and $2m<pP$, and $e=0$ otherwise.
+
+This is Conjecture 10 of [1] on these groups, also Conjecture 5 of [2]. Indeed the allowed divisors in the upper bound are the powers from $P$ to $p^r$ (the product of the first $r-1$ factors must be at least $m/p$). The smallest odd divisor above $2m$ can improve the bound only in the stated exception.
+
+\newpage
+\section*{2. From pair sums to all orders}
+
+We use Lee's Theorem 7 [3] in the following form. For $P=p^t$, $0\le t<r$, $1\le b<p$ and $|Y|>bP$, one has
+\[
+ |Y-Y|\ge P\min(p,2b+1).
+\]
+It suffices to apply the theorem to $bP+1$ elements. We also use Kneser's theorem [5]. Given nonempty sets $U_1,\ldots,U_j$, let $H$ consist of all translations preserving their sumset. Then $|U_1+\cdots+U_j|$ is at least
+\[
+ |U_1+H|+\sum_{i=2}^j (|U_i+H|-|H|).
+\]
+Indeed every partial sum in the quotient by $H$ is aperiodic. If $|H|\le P$, each $U_i$ of size greater than $cP$ contributes at least $cP$ after subtracting $|H|$, by divisibility. Otherwise the final sumset has at least $pP$ elements.
+
+\textbf{Lemma 2 (sign selection).} Let $p\ge5$, $P=p^t$ with $1\le t<r$, and $1\le c$ with $3c<p$. If $X=-X$ has $2cP+2$ elements and excludes zero, one can take exactly one vector from each opposite pair to form $B$ with
+\[
+ |B+B|\ge (2c+1)P.
+\]
+Sections 3 to 6 prove the lemma. We first show why it suffices.
+
+\textbf{Proof of Theorem 1, upper bound.} The two trivial cases follow by using zero for a singleton and a symmetric set of size $m$ for order one. For $p=2$ all sets are symmetric. For odd $p$ one uses opposite pairs and, if needed, zero. For $m,h\ge2$ a subspace of size $pP$ gives the cap. When $hc+1<p$, take a subspace of size $P$ and use $c+1$ consecutive cosets along one new direction, starting at coefficient $-c/2$ in the field. This union is symmetric and its ordinary $h$-fold sum has size $(hc+1)P$. Any $m$ elements suffice. In the exceptional case take $m$ nonzero vectors without opposite pairs inside the subspace of size $pP$. This is possible since $2m<pP$. Zero is absent from their signed double sumset.
+
+\textbf{First reductions for the lower bound.} Since $hA\subseteq S_h(A)$, Kneser's bound above gives at least $\min(pP,hcP+1)$. This suffices for $P=1$ or $hc\ge p$, covering $p=2$. We may now take $P>1$, $p$ odd and $hc<p$.
+
+\newpage
+\section*{2. From pair sums to all orders, continued}
+
+Put $X=A\cup(-A)$. If $A$ contains zero or contains both members of an opposite pair, then $S_h(A)=hX$ (see also [6, Lemma 2.12]). To see this, first cancel opposite terms in a word over $X$. Realize the remaining terms using the available indices. Restore the length in steps of two using zero, or by using the two distinct opposite indices with positive coefficients. In the latter case assign any surviving copies of those vectors to their own indices positively before padding. Now $X+X=X-X$ has at least $(2c+1)P$ elements by Lee. Apply Kneser with $U_1=X+X$ and $h-2$ copies of $X$ to obtain the required bound, including when $h=2$.
+
+Otherwise $X$ has $2m$ elements and $S_2(A)=(X-X)\setminus\{0\}$. If $2c+1<p$, use Lee with $b=c+1$ to obtain at least $(2c+1)P$ elements after removing zero. If $2c+1=p$ and $2m<pP$, Lee gives at least $pP-1$. If $2c+1=p$ and $2m>pP$, apply Kneser to $A+A$. For a period of size $d\le P$ this sum has size at least $(2\lceil m/d\rceil-1)d\ge pP$, since $pP/d$ is odd. Larger periods already suffice.
+
+For $h\ge3$ take $cP+1$ elements of $A$ and their negatives as input to Lemma 2. Here $3c\le hc<p$. Every word over the resulting $B$ uses a consistent sign at each original index. Thus $hB\subseteq S_h(A)$. Kneser with $U_1=B+B$ and $h-2$ copies of $B$ gives the result. This completes the reduction.
+
+\section*{3. A random choice of signs}
+
+Use the notation of Lemma 2. Write $m_0=cP+1$, $M=2m_0$ and $T=(2c+1)P$. Choose one vector from each pair independently, with both choices equally likely. For $y\in G$ set
+\[
+ r_y=|X\cap(y+X)|.
+\]
+By symmetry this counts ordered representations of $y$ as a sum from $X$. We have $r_0=M$, $\sum_{y\ne0}r_y=M(M-1)$ and $r_{-y}=r_y$. Exactly $M$ nonzero values have odd multiplicity, since a diagonal occurs precisely at $y=2x$ with $x\in X$. Zero never occurs in $B+B$. We will prove that the expectation of $|B+B|$ exceeds $T-1$. Integrality then proves Lemma 2.
+
+\newpage
+\section*{4. Multiplicity estimates}
+
+For nonzero $y$ in $X+X$, the unordered representations have disjoint sets of vectors, counting a double once. The probability $f_y$ of hitting $y$ satisfies
+\[
+ f_y\ge 1-(3/4)^{r_y/2}, \qquad f_y\ge 1/4.
+\]
+Indeed, replacing the complementary selection bits of a pair by two independent fair bits can only increase the probability of missing $y$. Fix all other bits. No representation uses both vectors in the pair. Avoidance is impossible, automatic, or requires one or both bits to vanish. Only the last case with both bits required can change its probability, from zero to $1/4$. After all replacements the miss probability is $3/4$ per ordinary edge and $1/2$ for a diagonal, independently. This proves both bounds.
+
+Let $N=|X+X|$. By Lee with $b=2c$, $N\ge L$. Use the following parameters.
+\[
+ c=1,\ P\ge17:\quad L=5P,\quad R=2M/3,\quad a=43/60.
+\]
+\[
+ c\ge2:\quad L=(3c+1)P,\quad R=3M/4,\quad a=7/10.
+\]
+The latter case has $P\ge7$. Define $D=\{y:r_y>R\}$, including zero. The intersection inequality for two translates of $X$ gives
+\[
+ r_{u-v}\ge r_u+r_v-M.
+\]
+
+\textbf{Many large multiplicities.} If $|D|>cP$, Lee gives $|D-D|\ge T$. When $c=1$, on this difference set $r_y\ge 2\lfloor R\rfloor+2-M\ge14$ since $M\ge36$ is even. Hence $f_y\ge 86/100$ there except at zero. Counting $T-1$ such elements and at least $2P$ others, the expectation is at least
+\[
+ (86/100)(3P-1)+2P/4>3P-1.
+\]
+When $c\ge2$, $M\ge30$ and $r_y>M/2$ on $D-D$. Nonzero members have $f_y\ge89/100$. At least $cP$ of them lie in $D$, where $r_y>3M/4$ gives $f_y\ge95/100$. Choose $T-1$ nonzero differences including these $cP$ elements. Since $L-T=cP$, the expectation is at least
+\[
+ (89/100)(T-1)+(6/100)cP+cP/4>T-1.
+\]
+
+\newpage
+\section*{4. Multiplicity estimates, continued}
+
+\textbf{Few large multiplicities.} Suppose $|D|\le cP$. The concavity of $1-(3/4)^{s/2}$ gives, for $s=r_y\ge2$, $y\ne0$,
+\[
+ f_y\ge 1/4+a(\min(s,R)-2)/(R-2).
+\]
+Use the chord from 2 to $R$ and monotonicity thereafter. Its rise is at least $a$ since $(3/4)^{12}<1/30$ in the first range and $(3/4)^{11}<1/20$ in the second. The inequality also holds for $s=1$ by the constant bound. At most $cP-1$ nonzero multiplicities lose at most $M-R$ each under truncation. The coefficient of $N-1$ after summation is $1/4-2a/(R-2)>0$. Thus the expectation is at least
+\[
+ (L-1)/4+a[M(M-1)-2(L-1)-(cP-1)(M-R)]/(R-2).
+\]
+Subtract $T-1$ and multiply by $R-2$. In the first range the result is
+\[
+ (10P^2-126P+512)/180>0.
+\]
+In the second, with $z=cP\ge2P$, it is
+\[
+ (23z^2+70z-45zP+111-41P)/40>0.
+\]
+This leaves only $c=1$ and $P=p\in\{5,7,11,13\}$.
+
+\section*{5. The four small primes}
+
+Here $m_0=p+1$. Fix $y\ne0$ of multiplicity $s>0$. We have $s<M$, since a nonzero period of $X$ would make $p$ divide $M$. Make a graph on the $m_0$ opposite pairs. Each off-diagonal unordered representation joins the two pairs used, recording which sign is required at each end. A diagonal marks a vertex with its required sign. Put
+\[
+ d=s\bmod 2,\qquad k=m_0-\lfloor s/2\rfloor-d.
+\]
+There are $\lfloor s/2\rfloor$ edges and $d$ marks. There are no loops or parallel edges. Indeed a different choice on the same two pairs would have to change both signs, replacing $y$ by $-y$. At any vertex the incidences including the mark use distinct signs. Thus components are paths, allowing isolated vertices, or cycles. A mark can occur only at a path end.
+
+\newpage
+\section*{5. The four small primes, continued}
+
+A cycle has length $p$. Traverse it and record the sign-selected vector required at each departing edge. If it is $x$, the arrival requires $y-x$, so the next departure requires $x-y$. Returning to the initial departure takes a multiple of $p$ steps, and the vertices are distinct before return. There are at most $p+1$ vertices.
+
+On an unmarked path of $j$ vertices exactly $j+1$ assignments avoid all edge hits. In path order, label the two choices as left and right according to the incidence they select, extending at the endpoints. Avoidance forbids a right choice followed by a left choice. On a marked path avoiding the mark forces all choices, leaving one assignment. On a cycle there are two constant assignments. The number of unmarked paths is $k$ by subtracting the edge count and the mark count from the vertex count.
+
+Let $F(s)$ be the following upper bound on the total number of assignments missing $y$. If $k=0$, use $F(s)=2$. Otherwise let $m_0-d=ku+w$, $0\le w<k$, and use
+\[
+ F(s)=(u+1)^{k-w}(u+2)^w.
+\]
+Without cycles this follows by balancing the path sizes, whose total is at most $m_0-d$. Transferring one vertex from a path to another at least two vertices shorter increases the product. With a cycle there is just one remaining vertex. If unmarked, $k=1$ and the bound $m_0+1$ exceeds the actual count 4. If marked, $k=0$ and the count is 2.
+
+\textbf{A cutoff in the sorted list.} Sort the positive multiplicities at nonzero elements in decreasing order, allowing ties. There are at least $5p-1$ by Lee. Write $q$ for the entry at position $p$, starting at 1. Position $p+1$ also equals $q$ by opposite pairing. The shifts with multiplicity at least $q$, including zero, number more than $p$. Their differences give at least $3p$ shifts of multiplicity at least $2q-M$ by Lee and the intersection inequality. When this threshold is nonpositive the bound on list length suffices instead.
+
+Consequently the list splits into the following blocks, with the indicated allowed intervals for $s$.
+\[
+ p-1:\ [q,M-1],\qquad 2:\ [q,q],
+\]
+\[
+ 2p-2:\ [\max(1,2q-M),q],\qquad \text{at least }2p:\ [1,q].
+\]
+
+\newpage
+\section*{6. Integer certificate}
+
+For fixed $p,q$ use integers $a,b$ from the table below, unrelated to the chord slopes. Put $H=2^{m_0}$. On each of the four successive intervals take the minimum $g_i$ of
+\[
+ 1000(H-F(s))-H(as+b(s\bmod 2)).
+\]
+The check is $g_4\ge0$ and $W>0$, where
+\[
+ W=(p-1)g_1+2g_2+(2p-2)g_3+2pg_4
+\]
+\[
+ \phantom{W} +H[aM(M-1)+bM-1000(3p-1)].
+\]
+Indeed $1-F(s)/H$ bounds $f_y$ from below. On summing, the two linear corrections use the known total multiplicity and the number of odd entries. Additional entries in the last block cannot reduce the residual sum. Hence $W/(1000H)$ is a lower bound on the expected excess over $3p-1$.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+$p$ & $q$ & $a$ & $b$ & minimum $W$ \\
+\hline
+5 & 1--8 & 82 & 152 & 1728 \\
+5 & 9--11 & 31 & 203 & 5792 \\
+7 & 1--10 & 72 & 104 & 98080 \\
+7 & 11--15 & 30 & 150 & 26560 \\
+11 & 1--16 & 46 & 72 & 3142112 \\
+11 & 17--23 & 0 & 0 & 1638000 \\
+13 & 1--18 & 46 & 72 & 12884544 \\
+13 & 19--27 & 0 & 0 & 7744000 \\
+\end{tabular}
+\end{center}
+
+There are $11+15+23+27=76$ values of $q$. For each, loop over the integers in the four closed intervals, compute their minima, then evaluate $W$. The largest possible $s$ is 27. The accompanying programs also reproduce the check by maximizing the path product recursively. This proves Lemma 2 and hence Theorem 1.
+
+\section*{7. Equality with ordinary addition}
+
+\textbf{Corollary 3.} Use the notation of Theorem 1 with $m,h\ge2$. Equality $\rho_\pm=\rho$ always holds if $P=1$ or $hc\ge p$. In the remaining range write $w=v-1$. If $h$ divides $p-1$, equality holds exactly when $hw\ge P-1$. If $h$ does not divide $p-1$, equality holds exactly when
+\[
+ w\ge (P/p)\lceil (p-1)/h\rceil .
+\]
+
+\newpage
+\section*{7. Equality with ordinary addition, continued}
+
+\textbf{Proof.} The first two cases follow from the initial Kneser bound. Otherwise put $U=(hc+1)P$. By Plagne's ordinary minimum theorem [1, Theorem 2], $\rho$ is the minimum of
+\[
+ f_d=(h\lfloor(m-1)/d\rfloor+1)d
+\]
+over powers $d$ of $p$ dividing the group order. Here is a direct justification in our setting. Kneser's bound with the actual period size $d$ gives the lower bound $f_d$. Conversely take a quotient by a subspace of size $d$ and use the first $\lceil m/d\rceil$ points in base $p$ order. Lift all their cosets and trim to size $m$.
+
+Indeed the first $k$ points in any dimension have ordinary sumset of order $h$ of size at most $h(k-1)+1$. Induct on dimension, starting with one point. With top-digit block size $B$, write $k-1=aB+b$, $0\le b<B$. If $ha\ge p$ the ambient cap suffices. Otherwise no top digit wraps. Digits below $ha$ cost at most $haB$ points in total. Digit $ha$ requires all summands in the last block, so costs at most $hb+1$ by induction. This proves the claim and hence the upper bound $f_d$ for each $d$.
+
+The minimum for $d\ge P$ is $U$. For $d<P$, the inequality $f_d\ge U$ is equivalent to
+\[
+ w\ge d\lceil (P/d-1)/h\rceil.
+\]
+If $h$ divides $p-1$, every ceiling is exact and the largest right side is $(P-1)/h$. Otherwise the largest occurs at $d=P/p$. Indeed $h\lceil(p-1)/h\rceil\ge p+1$, since $2\le h<p$ and $p$ is prime. Multiplying the threshold by $h$ gives at least $P+P/p$ at $P/p$, but at most $P+(h-2)d<P+P/p$ for $d\le P/p^2$. In the one-unit exception of Theorem 1, $f_1=2m-1\le pP-2$, so equality still fails and $2w<P-1$. This proves the criterion.
+
+\textbf{Comparison with the stated thresholds.} Use the specific versions [2, Theorem 8 and Conjecture 9] and [4, Theorem 16 and Conjecture 17]. For odd $p$ and $2\le h<p$, put $\delta=0$ if $h$ divides $p-1$ and 1 otherwise. Take $K$ the largest power of $p$ with $K+\delta\le f_1$, and $j$ maximal with $(hj+1)K+\delta\le f_1$. The proposed dividing line is $m\le(j+1)K$ for equality.
+
+For $m>p$ the conjectured strict implication holds. If $m>(j+1)K$ then $K<m$ and $f_1\ge hP+1$, so $K=P$. Thus $j<c$, $f_1<pP+\delta$ and $f_1<U+\delta$. In particular $hc<p$. If $\delta=0$ then $hw<P-1$. Otherwise $hw\le P-1<P+P/p$. Either way Corollary 3 gives strict inequality.
+
+For $p=5$, $r=2$, $h=3$, $m=2$, we have $K=1$, $j=0$, yet both minima are 4. For $p=5$, $h=3$, $m=35$, $r=3$, we have $K=25$, $j=1$ and $35\le50$, yet the signed minimum is 100 and the ordinary minimum is 95. The latter follows by testing $d=1,5,25,125$, giving $103,95,100,125$. Thus the sufficient implication also needs modification in the versions cited.
+
+The last step of the proof of [2, Theorem 8] in the nondivisible case infers a digit bound from the whole remainder. In the second example $34=25+5+4$. The remainder 9 exceeds $25/3$, but the coefficient of 5 is only 1, below $5/3$. The earlier comparison of bounds in [2, Proposition 13] is unaffected.
+
+\newpage
+
+\section*{8. Limits and review status}
+
+For a concrete gap in the elementary bounds, take $p=5$, $r=2$, $m=6$, $h=3$. Ordinary sums guarantee only 16. If $A$ is disjoint from $-A$, Lee gives $X+X=G$, so $3X=G$. Discarding every possible cancellation leaves only the guarantee $|G|-|X|=13$, since a cancelled triple leaves a single member of $X$. Lemma 2 gives a consistent choice with at least 15 pair sums and Kneser then gives 20 triple sums. The construction in section 2 attains 20.
+
+There is a shortcut for this example. Fix $t\in X$ and let $Y=X\setminus\{-t\}$. Then $|Y|=11$, so Kneser gives $|2Y|\ge21$. Adding $t$ to each nonzero sum in $2Y$ gives at least 20 legal triples.
+
+The proof uses Lee's difference theorem and Kneser's theorem. It does not assume either implication of the threshold under discussion. The finite calculation certifies the last numerical inequalities of the sign-selection argument. It does not verify these external theorems. We do not classify extremal sets, treat arbitrary finite abelian groups or impose distinct indices. A Lean proof of Theorem 1 by another route is supplied. It does not cover Sections 3 to 7.
+
+The proofs, programs and text were produced with heavy use of AI systems. An independent AI review rederived the results and checked the proof and programs. No human expert or journal has reviewed this work.
+
+\section*{References}
+
+[1] B. Bajnok and R. Matzke. The minimum size of signed sumsets. Electronic Journal of Combinatorics 22 (2015), P2.50. arXiv:1412.1608.
+
+[2] B. Bajnok and R. Matzke. On the minimum size of signed sumsets in elementary abelian groups. Journal of Number Theory 159 (2016), 384--401. Numbering here follows arXiv:1412.1609v1.
+
+[3] M. Lee. Sets with few differences in abelian groups. Electronic Journal of Combinatorics 25 (2018), P3.19. Theorem 7 is Theorem 5 in arXiv:1508.05524.
+
+[4] B. Bajnok. A walk through some newer parts of additive combinatorics. arXiv:2211.01893 (2022), p. 7.
+
+[5] M. Kneser. Absch\"atzung der asymptotischen Dichte von Summenmengen. Mathematische Zeitschrift 58 (1953), 459--484.
+
+[6] R. K. Mistri and N. Prajapati. Signed sumsets and restricted signed sumsets in groups and fields. arXiv:2605.03483 (2026).
+
+[7] B. Bajnok. Additive Combinatorics: A Menu of Research Problems. Public manuscript, arXiv:1705.07444v2 (2017), section D.2.1, pp. 182--188.
+\end{document}

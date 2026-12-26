@@ -1,0 +1,35 @@
+Defs Defs
+Slopes Rows TotAdd Diagonals ThreeRows TotLe RowLower FirstClipped RowsTail PlaneSequence
+Finite Small Enumerate EnumPerm EnumCard CardPos CardSing CardMono CardTrim CardImage CardInj
+Weights Weight WeightLe WeightConst WeightAdd WeightMul WeightSwap WeightBit DoubleCount CardVal CardJoin
+Algebra Abel ZeroLeft InvLeft RightUndo RightRedo Cancel CancelLeft NegNeg NegZero InvSum MoveMem MoveCard RevCard PlusMove PlusComm PlusMono PlusLe CardDiff CardEqOfLe
+Boundary BoundaryDefs Minimize AtomExists PlusIn AtomMove AtomHalf SubMod
+Subgroup AtomOverlap AtomGroup MinSubgroup PeriodicDvd GroupOrder PrimePower PowerSplit
+Growth RoundMultiple Generated GeneratedGroup GrowthInside GrowthZero GrowthLemma
+Slices SlicesDefs SmallPred GroupJoin GroupBoth GroupZero GroupAll SubgroupDvd DirectUnique WeightEq Mass DirectCard
+Pencils Pencil StrictCard Gap PencilUnique LineIn Extension PencilCount PencilMass PencilSize
+Thin Outside ThinStep ThinSubgroup PencilPlane
+Layers Layer LayerSum DeltaIn DeltaZero MinusSwap SliceDelta SliceSelf Cauchy LayerPlus WidthsPair PlaneMiddle
+Directions PencilSum ComplementLine LargeSlice DirLow DirUpper Maximize ShortLines
+Rich SliceMove RichAtPoint RichFew RichInDirection
+Plane PlaneArithmetic PlaneBound
+Reduction CodimTwo ComplementPlane ProjectedSize Projection
+Lee LeeStep LeeDifference
+Vectors FinSmall FinCard VectorCons VectorEta VectorSmall VectorCard VectorAbel
+Lines TimesAdd TimesMod ImageLe Orbit VectorTimes VectorExp VectorElementary VectorLee
+Orientation SymDefs MemRev MemSym SymNeg SymCard SubSkew SymExtend OmitCard Flip SmallCoset
+OneFlip DoubleBasic DoubleMove NoMeet FlipGain UnusedArithmetic
+Cross HardDefs CrossCard FillStart FillFlip FillLarge Collision
+Words WordDefs LetterBound Peel ReduceWord WordSums SumWord SumsMono SignedMono Legal SkewLegal
+Triples ReplaceDefs SymNotFixed PairSet Replace GoodCount ReplaceWord ZeroStart
+Padding HardNext HardRun CleanSkew HardPad HardInclusion AddPairs PadSym
+LongSums OneSum TwoSum SignedBase SignedCap SumPositive IterateGrowth AfterTwo SymDelta SymLower SkewLong
+Lower Target OddPrime OddPower KeepDoubles SkewTwo MainLower
+Intervals SumJoin SumIn SumNeg NegLimit NoInvolution Segment PairCount SegmentStep SegmentCap SegmentCard BandCount
+Bands Flag BandSym BandSums Witness BandWitness GroupWitness AvoidZero
+Upper ManyPairs ExceptionWitness UpperBound SymWitness FirstOrder
+Main TopSpec LeadingDigit MeetBounds SignedMin Verified
+Coefficients SplitFirst MakeInteger Encode PickSigns SumTimes Decode SignedEquiv
+TheoremOne TheoremOne
+Checks Checks
+Audit Audit
